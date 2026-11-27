@@ -46,8 +46,8 @@ En travaillant sur Arietta Confetteria, je me suis souvent interrogée sur la pl
 
 **Les confitures sèches d'Auvergne.** *Confiseries d'Auvergne. Pâtes de fruits, fruits confits, chocolats et autres sucreries, 1400–2000*, Conseil général du Puy-de-Dôme, 2000.
 
-**Les dragées et les drageoirs au XVIIe siècle.** *Dictionnaire de l'Académie française*, première édition, 1694, entrées « Dragée » et « Drageoir ».
+**Les dragées et les drageoirs au XVIIe siècle.** *Dictionnaire de l'Académie française*, première édition, 1694, entrées « Dragée » et « Drageoir ». [Consulter le dictionnaire](https://www.dictionnaire-academie.fr/)
 
 **Les techniques anciennes de confiserie.** Joseph Gilliers, *Le Cannaméliste français*, 1768.
 
-**Un drageoir français de la fin du XVIIe siècle.** The Metropolitan Museum of Art, New York, vers 1680–1700.
+**Un drageoir français de la fin du XVIIe siècle.** The Metropolitan Museum of Art, New York, vers 1680–1700. [Consulter la notice de l'œuvre](https://www.metmuseum.org/art/collection/search/196988)
