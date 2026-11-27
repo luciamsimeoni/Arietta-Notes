@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
+import { useAudio } from "@/components/AudioContext";
 
 export default function AudioPlayer({ src }: { src?: string }) {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -10,6 +11,15 @@ export default function AudioPlayer({ src }: { src?: string }) {
   const [open, setOpen] = useState(false);
 
   const available = !!src;
+  const { current, setCurrent } = useAudio();
+
+  // Stop this player if another one starts
+  useEffect(() => {
+    if (current !== src && playing) {
+      audioRef.current?.pause();
+      setPlaying(false);
+    }
+  }, [current, src, playing]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -34,7 +44,9 @@ export default function AudioPlayer({ src }: { src?: string }) {
     if (playing) {
       audio.pause();
       setPlaying(false);
+      setCurrent(null);
     } else {
+      setCurrent(src!);
       audio.play();
       setPlaying(true);
     }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EB_Garamond } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { AudioProvider } from "@/components/AudioContext";
 import "./globals.css";
 
 const garamond = EB_Garamond({
@@ -38,7 +39,7 @@ export default function RootLayout({
           fontFamily: "var(--font-garamond), Georgia, serif",
         }}
       >
-        {children}
+        <AudioProvider>{children}</AudioProvider>
         <Analytics />
       </body>
     </html>
