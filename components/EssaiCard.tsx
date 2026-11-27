@@ -45,8 +45,10 @@ export default function EssaiCard({ essai }: { essai: EssaiMeta }) {
         <div className="flex items-center gap-3 min-w-0">
           <Link
             href={`/${essai.slug}`}
-            className="font-serif text-[1.2rem] link-rose transition-colors"
-            style={{ color: titleColor }}
+            className="font-serif text-[1.2rem] transition-colors duration-300"
+            style={{ color: titleColor, textDecoration: "none" }}
+            onMouseEnter={e => { if (!read) e.currentTarget.style.color = "#7a5c2e"; }}
+            onMouseLeave={e => { if (!read) e.currentTarget.style.color = "#1c1a17"; }}
           >
             {essai.title}
           </Link>
@@ -70,8 +72,10 @@ export default function EssaiCard({ essai }: { essai: EssaiMeta }) {
         </time>
         <Link
           href={`/${essai.slug}`}
-          className="font-serif text-[1.35rem] leading-snug link-rose block mb-3 transition-colors"
-          style={{ color: titleColor }}
+          className="font-serif text-[1.35rem] leading-snug block mb-3 transition-colors duration-300"
+          style={{ color: titleColor, textDecoration: "none" }}
+          onMouseEnter={e => { if (!read) e.currentTarget.style.color = "#7a5c2e"; }}
+          onMouseLeave={e => { if (!read) e.currentTarget.style.color = "#1c1a17"; }}
         >
           {essai.title}
         </Link>
