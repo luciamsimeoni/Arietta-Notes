@@ -1,20 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { EssaiMeta } from "@/lib/essais";
 import { formatDate } from "@/lib/utils";
 import AudioPlayer from "@/components/AudioPlayer";
 
 export default function EssaiCard({ essai }: { essai: EssaiMeta }) {
-  const [read, setRead] = useState(false);
-
-  useEffect(() => {
-    try {
-      const reads: string[] = JSON.parse(localStorage.getItem("arietta-reads") || "[]");
-      setRead(reads.includes(essai.slug));
-    } catch {}
-  }, [essai.slug]);
 
 
   const pillStyle = {
@@ -38,12 +29,9 @@ export default function EssaiCard({ essai }: { essai: EssaiMeta }) {
     <li className="py-4 list-none">
       {/* Desktop */}
       <div className="hidden sm:flex sm:items-center sm:gap-6">
-        <div className="shrink-0 w-28 flex items-center gap-2">
-          <time className="text-[0.63rem] tracking-[0.12em] uppercase text-[#8a7e72]">
-            {formatDate(essai.date)}
-          </time>
-          {read && <span className="text-[0.6rem] italic text-[#8a7e72]">Lu</span>}
-        </div>
+        <time className="shrink-0 text-[0.63rem] tracking-[0.12em] uppercase text-[#8a7e72] w-28">
+          {formatDate(essai.date)}
+        </time>
         <div className="flex items-center gap-3 min-w-0">
           <Link
             href={`/${essai.slug}`}
@@ -69,12 +57,9 @@ export default function EssaiCard({ essai }: { essai: EssaiMeta }) {
 
       {/* Mobile */}
       <div className="sm:hidden">
-        <div className="flex items-center gap-2 mb-2">
-          <time className="text-[0.7rem] tracking-[0.12em] uppercase text-[#8a7e72]">
-            {formatDate(essai.date)}
-          </time>
-          {read && <span className="text-[0.6rem] italic text-[#8a7e72]">Lu</span>}
-        </div>
+        <time className="block text-[0.7rem] tracking-[0.12em] uppercase text-[#8a7e72] mb-2">
+          {formatDate(essai.date)}
+        </time>
         <Link
           href={`/${essai.slug}`}
           className="font-serif text-[1.35rem] leading-snug text-[#1c1a17] block mb-3 transition-colors duration-300"
