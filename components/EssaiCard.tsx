@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { EssaiMeta, formatDate } from "@/lib/essais";
+import type { EssaiMeta } from "@/lib/essais";
+import { formatDate } from "@/lib/utils";
 import AudioPlayer from "@/components/AudioPlayer";
 
 export default function EssaiCard({ essai }: { essai: EssaiMeta }) {
