@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import HoverBorder from "@/components/HoverBorder";
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -37,8 +36,7 @@ export default function NewsletterForm() {
           C&apos;est noté.
         </span>
       ) : (
-        <form onSubmit={submit} className="btn-hover" style={{ position: "relative", display: "inline-flex", alignItems: "center", border: "1px solid rgba(17,17,17,0.28)", borderRadius: 9999, padding: "0.5rem 1rem 0.5rem 1.4rem", gap: "0.6rem" }}>
-          <HoverBorder />
+        <form onSubmit={submit} style={{ display: "inline-flex", alignItems: "center", border: "1px solid rgba(17,17,17,0.28)", borderRadius: 9999, padding: "0.5rem 1rem 0.5rem 1.4rem", gap: "0.6rem" }}>
           <input
             type="email"
             required

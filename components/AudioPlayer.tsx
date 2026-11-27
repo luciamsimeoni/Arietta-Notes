@@ -2,7 +2,6 @@
 
 import { useRef, useState, useEffect } from "react";
 import { useAudio } from "@/components/AudioContext";
-import HoverBorder from "@/components/HoverBorder";
 
 export default function AudioPlayer({ src }: { src?: string }) {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -68,8 +67,7 @@ export default function AudioPlayer({ src }: { src?: string }) {
     return `${m}:${sec.toString().padStart(2, "0")}`;
   }
 
-  const pillStyle: React.CSSProperties = {
-    position: "relative",
+  const pillStyle = {
     display: "inline-flex",
     alignItems: "center",
     gap: "0.35rem",
@@ -85,8 +83,7 @@ export default function AudioPlayer({ src }: { src?: string }) {
       {src && <audio ref={audioRef} src={src} preload="metadata" />}
 
       {/* Pill bouton */}
-      <div style={pillStyle} onClick={toggle} className="btn-hover">
-        <HoverBorder />
+      <div style={pillStyle} onClick={toggle}>
         <button
           onClick={(e) => { e.stopPropagation(); toggle(); }}
           style={{ background: "none", border: "none", padding: 0, cursor: available ? "pointer" : "default", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1, color: "#7a5c2e" }}
