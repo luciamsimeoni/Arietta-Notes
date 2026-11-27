@@ -12,7 +12,10 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return getAllEssais().map((e) => ({ slug: e.slug }));
+  const today = new Date().toISOString().slice(0, 10);
+  return getAllEssais()
+    .filter((e) => e.date <= today)
+    .map((e) => ({ slug: e.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -35,6 +38,9 @@ export default async function EssaiPage({ params }: Props) {
   const { slug } = await params;
   const essai = getEssaiBySlug(slug);
   if (!essai) notFound();
+
+  const today = new Date().toISOString().slice(0, 10);
+  if (essai.date > today) notFound();
 
   const html = await marked(essai.content, { breaks: false });
 

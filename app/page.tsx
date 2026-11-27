@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const essais = getAllEssais();
+  const today = new Date().toISOString().slice(0, 10);
+  const essais = getAllEssais().filter((e) => e.date <= today);
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#f9f5f1" }}>
