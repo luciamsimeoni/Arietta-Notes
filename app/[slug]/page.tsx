@@ -80,7 +80,7 @@ export default async function EssaiPage({ params }: Props) {
         <footer className="mt-20 pb-12 border-t border-[#d8cfc4] pt-8">
           <Link
             href="/"
-            className="text-[0.65rem] tracking-[0.14em] uppercase text-[#8a7e72] link-rose"
+            className="text-[0.65rem] tracking-[0.14em] uppercase text-[#8a7e72] link-arietta"
           >
             ← Toutes les notes
           </Link>

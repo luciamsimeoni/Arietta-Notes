@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { EssaiMeta } from "@/lib/essais";
 import { formatDate } from "@/lib/utils";
 import AudioPlayer from "@/components/AudioPlayer";
+import HoverBorder from "@/components/HoverBorder";
 
 export default function EssaiCard({ essai }: { essai: EssaiMeta }) {
   const [read, setRead] = useState(false);
@@ -18,8 +19,9 @@ export default function EssaiCard({ essai }: { essai: EssaiMeta }) {
 
   const titleColor = read ? "#a89f96" : "#1c1a17";
 
-  const pillStyle = {
-    display: "inline-flex" as const,
+  const pillStyle: React.CSSProperties = {
+    position: "relative",
+    display: "inline-flex",
     alignItems: "center",
     gap: "0.35rem",
     border: "1px solid #7a5c2e",
@@ -27,7 +29,7 @@ export default function EssaiCard({ essai }: { essai: EssaiMeta }) {
     padding: "0.25rem 0.65rem",
     fontSize: "0.68rem",
     letterSpacing: "0.1em",
-    textTransform: "uppercase" as const,
+    textTransform: "uppercase",
     color: "#7a5c2e",
     fontFamily: "Inter, sans-serif",
     fontWeight: 500,
@@ -45,13 +47,14 @@ export default function EssaiCard({ essai }: { essai: EssaiMeta }) {
         <div className="flex items-center gap-3 min-w-0">
           <Link
             href={`/${essai.slug}`}
-            className="font-serif text-[1.2rem] link-rose transition-colors"
+            className="font-serif text-[1.2rem] link-arietta"
             style={{ color: titleColor }}
           >
             {essai.title}
           </Link>
           <div className="flex items-center gap-2 shrink-0">
-            <Link href={`/${essai.slug}`} className="hover:opacity-70 transition-opacity" style={pillStyle}>
+            <Link href={`/${essai.slug}`} className="btn-hover" style={pillStyle}>
+              <HoverBorder />
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
                 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
@@ -70,13 +73,14 @@ export default function EssaiCard({ essai }: { essai: EssaiMeta }) {
         </time>
         <Link
           href={`/${essai.slug}`}
-          className="font-serif text-[1.35rem] leading-snug link-rose block mb-3 transition-colors"
+          className="font-serif text-[1.35rem] leading-snug link-arietta block mb-3"
           style={{ color: titleColor }}
         >
           {essai.title}
         </Link>
         <div className="flex items-center gap-2">
-          <Link href={`/${essai.slug}`} className="hover:opacity-70 transition-opacity" style={pillStyle}>
+          <Link href={`/${essai.slug}`} className="btn-hover" style={pillStyle}>
+            <HoverBorder />
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
