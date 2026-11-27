@@ -19,6 +19,7 @@ export default function HomePage() {
         <Nav />
 
         <main>
+          <h2 className="font-serif font-bold text-[1rem] tracking-[0.08em] text-[#1c1a17] mb-6">Notes</h2>
           <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
             {essais.map((essai) => (
               <EssaiCard key={essai.slug} essai={essai} />
