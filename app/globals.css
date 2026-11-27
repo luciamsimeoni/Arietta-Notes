@@ -79,8 +79,28 @@ body {
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-color: #c8bfb4;
+  transition: text-decoration-color 0.2s ease;
 }
 
 .prose-essai a:hover {
-  text-decoration-color: #1c1a17;
+  text-decoration-color: #C07B5F;
+}
+
+/* ─── Underline rose animé ─── */
+.link-rose {
+  position: relative;
+  text-decoration: none;
+}
+.link-rose::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: #C07B5F;
+  transition: width 0.3s ease;
+}
+.link-rose:hover::after {
+  width: 100%;
 }

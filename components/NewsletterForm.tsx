@@ -18,65 +18,77 @@ export default function NewsletterForm() {
   }
 
   return (
-    <div style={{ textAlign: "center", marginTop: "3rem" }}>
-      <p style={{ fontSize: "0.68rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#5c4a2a", fontFamily: "Inter, sans-serif", marginBottom: "1rem" }}>
-        Inscription à la newsletter
+    <div style={{ textAlign: "center" }}>
+      <p style={{
+        fontSize: "0.65rem",
+        letterSpacing: "0.16em",
+        textTransform: "uppercase",
+        color: "#8a7e72",
+        fontFamily: "Inter, sans-serif",
+        fontWeight: 500,
+        marginBottom: "1.2rem",
+      }}>
+        Recevoir les notes
       </p>
+
       {status === "done" ? (
-        <span style={{
-          display: "inline-block",
-          border: "1px solid rgba(17,17,17,0.28)",
-          borderRadius: 9999,
-          padding: "0.5rem 1.4rem",
-          fontSize: "0.72rem",
-          letterSpacing: "0.1em",
-          color: "#5c4a2a",
-          fontFamily: "Inter, sans-serif",
-        }}>
+        <p style={{ fontSize: "0.9rem", color: "#1c1a17", fontFamily: "var(--font-garamond), Georgia, serif", fontStyle: "italic" }}>
           C&apos;est noté.
-        </span>
+        </p>
       ) : (
-        <form onSubmit={submit} style={{ display: "inline-flex", alignItems: "center", border: "1px solid rgba(17,17,17,0.28)", borderRadius: 9999, padding: "0.5rem 1rem 0.5rem 1.4rem", gap: "0.6rem" }}>
+        <form
+          onSubmit={submit}
+          style={{
+            display: "inline-flex",
+            alignItems: "flex-end",
+            gap: "0.8rem",
+            borderBottom: "1px solid rgba(17,17,17,0.2)",
+            paddingBottom: "0.4rem",
+          }}
+        >
           <input
             type="email"
             required
-            placeholder="votre@email.com"
+            placeholder="Votre adresse e-mail"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             style={{
               background: "none",
               border: "none",
               outline: "none",
-              fontSize: "0.75rem",
+              fontSize: "0.8rem",
               color: "#1c1a17",
               fontFamily: "Inter, sans-serif",
-              width: 170,
+              width: 200,
               letterSpacing: "0.02em",
+              paddingBottom: "0.1rem",
             }}
           />
           <button
             type="submit"
             disabled={status === "loading"}
+            aria-label="S'inscrire"
             style={{
               background: "none",
-              border: "1px solid rgba(17,17,17,0.18)",
-              borderRadius: 9999,
+              border: "none",
+              padding: 0,
               cursor: "pointer",
-              fontSize: "0.62rem",
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              color: "#5c4a2a",
-              fontFamily: "Inter, sans-serif",
-              padding: "0.25rem 0.8rem",
-              whiteSpace: "nowrap",
+              color: "#1c1a17",
+              display: "flex",
+              alignItems: "center",
+              opacity: status === "loading" ? 0.4 : 1,
+              transition: "opacity 0.2s",
             }}
           >
-            {status === "loading" ? "…" : "S'inscrire"}
+            <svg viewBox="0 0 22 10" fill="none" width="22" height="10" aria-hidden="true">
+              <path d="M0 5h20.5M16.5 1l4 4-4 4" stroke="currentColor" strokeWidth="1"/>
+            </svg>
           </button>
         </form>
       )}
+
       {status === "error" && (
-        <p style={{ fontSize: "0.65rem", color: "#c0392b", fontFamily: "Inter, sans-serif", marginTop: "0.5rem" }}>
+        <p style={{ fontSize: "0.65rem", color: "#c0392b", fontFamily: "Inter, sans-serif", marginTop: "0.6rem" }}>
           Une erreur est survenue, réessaie.
         </p>
       )}
