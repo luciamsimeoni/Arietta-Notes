@@ -16,7 +16,6 @@ export default function EssaiCard({ essai }: { essai: EssaiMeta }) {
     } catch {}
   }, [essai.slug]);
 
-  const titleColor = read ? "#a89f96" : "#1c1a17";
 
   const pillStyle = {
     display: "inline-flex" as const,
@@ -39,16 +38,19 @@ export default function EssaiCard({ essai }: { essai: EssaiMeta }) {
     <li className="py-4 list-none">
       {/* Desktop */}
       <div className="hidden sm:flex sm:items-center sm:gap-6">
-        <time className="shrink-0 text-[0.63rem] tracking-[0.12em] uppercase text-[#8a7e72] w-28">
-          {formatDate(essai.date)}
-        </time>
+        <div className="shrink-0 w-28 flex items-center gap-2">
+          <time className="text-[0.63rem] tracking-[0.12em] uppercase text-[#8a7e72]">
+            {formatDate(essai.date)}
+          </time>
+          {read && <span className="text-[0.6rem] italic text-[#8a7e72]">Lu</span>}
+        </div>
         <div className="flex items-center gap-3 min-w-0">
           <Link
             href={`/${essai.slug}`}
-            className="font-serif text-[1.2rem] transition-colors duration-300"
-            style={{ color: titleColor, textDecoration: "none" }}
-            onMouseEnter={e => { if (!read) e.currentTarget.style.color = "#7a5c2e"; }}
-            onMouseLeave={e => { if (!read) e.currentTarget.style.color = "#1c1a17"; }}
+            className="font-serif text-[1.2rem] text-[#1c1a17] transition-colors duration-300"
+            style={{ textDecoration: "none" }}
+            onMouseEnter={e => e.currentTarget.style.color = "#7a5c2e"}
+            onMouseLeave={e => e.currentTarget.style.color = "#1c1a17"}
           >
             {essai.title}
           </Link>
@@ -67,15 +69,18 @@ export default function EssaiCard({ essai }: { essai: EssaiMeta }) {
 
       {/* Mobile */}
       <div className="sm:hidden">
-        <time className="block text-[0.7rem] tracking-[0.12em] uppercase text-[#8a7e72] mb-2">
-          {formatDate(essai.date)}
-        </time>
+        <div className="flex items-center gap-2 mb-2">
+          <time className="text-[0.7rem] tracking-[0.12em] uppercase text-[#8a7e72]">
+            {formatDate(essai.date)}
+          </time>
+          {read && <span className="text-[0.6rem] italic text-[#8a7e72]">Lu</span>}
+        </div>
         <Link
           href={`/${essai.slug}`}
-          className="font-serif text-[1.35rem] leading-snug block mb-3 transition-colors duration-300"
-          style={{ color: titleColor, textDecoration: "none" }}
-          onMouseEnter={e => { if (!read) e.currentTarget.style.color = "#7a5c2e"; }}
-          onMouseLeave={e => { if (!read) e.currentTarget.style.color = "#1c1a17"; }}
+          className="font-serif text-[1.35rem] leading-snug text-[#1c1a17] block mb-3 transition-colors duration-300"
+          style={{ textDecoration: "none" }}
+          onMouseEnter={e => e.currentTarget.style.color = "#7a5c2e"}
+          onMouseLeave={e => e.currentTarget.style.color = "#1c1a17"}
         >
           {essai.title}
         </Link>
