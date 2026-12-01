@@ -44,6 +44,8 @@ En travaillant sur Arietta Confetteria, je me suis souvent interrogée sur la pl
 
 ---
 
+## Notes
+
 **Les confitures sèches d'Auvergne.** *Confiseries d'Auvergne. Pâtes de fruits, fruits confits, chocolats et autres sucreries, 1400–2000*, Conseil général du Puy-de-Dôme, 2000.
 
 **Les dragées et les drageoirs au XVIIe siècle.** *Dictionnaire de l'Académie française*, première édition, 1694, entrées « Dragée » et « Drageoir ». [Consulter le dictionnaire](https://www.dictionnaire-academie.fr/)
