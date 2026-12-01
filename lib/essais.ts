@@ -12,6 +12,7 @@ export interface EssaiMeta {
   extrait: string;
   image?: string;
   audio?: string;
+  ogImage?: string;
   readingTime: string;
 }
 
@@ -40,6 +41,7 @@ export function getAllEssais(): EssaiMeta[] {
         extrait: data.extrait as string,
         image: data.image as string | undefined,
         audio: data.audio as string | undefined,
+        ogImage: data.ogImage as string | undefined,
         readingTime: formatReadingTime(readingTime(content)),
       };
     })
@@ -60,6 +62,7 @@ export function getEssaiBySlug(slug: string): Essai | null {
     extrait: data.extrait as string,
     image: data.image as string | undefined,
     audio: data.audio as string | undefined,
+    ogImage: data.ogImage as string | undefined,
     readingTime: formatReadingTime(readingTime(content)),
     content,
   };

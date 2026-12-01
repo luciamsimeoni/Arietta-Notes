@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: essai.extrait,
       type: "article",
       publishedTime: essai.date,
+      ...(essai.ogImage && { images: [{ url: essai.ogImage, width: 1200, height: 630 }] }),
     },
   };
 }

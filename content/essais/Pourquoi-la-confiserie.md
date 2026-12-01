@@ -2,6 +2,7 @@
 title: "Pourquoi la confiserie ?"
 date: "2026-07-01"
 audio: "/audio/pourquoi_la_confiserie.mp3"
+ogImage: "/pourquoilaconfiserie.png"
 ---
 
 « Pourquoi la confiserie ? Nous ne sommes pas des confiseurs dans la famille. »

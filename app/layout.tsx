@@ -13,6 +13,7 @@ const garamond = EB_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://notes.ariettaconfetteria.com"),
   title: "Arietta Confetteria — Notes",
   description:
     "Notes sur le travail, la fabrication, le goût et la création, à travers l'expérience de la marque Arietta.",

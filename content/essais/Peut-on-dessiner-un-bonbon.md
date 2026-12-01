@@ -2,6 +2,7 @@
 title: "Peut-on dessiner un bonbon ?"
 date: "2026-11-01"
 audio: "/audio/Peut_on_dessiner_un_bonbon.mp3"
+ogImage: "/peutondessinerunbonbon.png"
 ---
 
 Dessiner un objet suppose de tenir compte de la manière dont il sera fabriqué. On peut avoir une forme précise en tête, mais les matériaux et les procédés de fabrication imposent des contraintes qui influencent directement sa conception. Le dessin consiste alors à trouver comment obtenir la forme souhaitée tout en tenant compte de ces contraintes.

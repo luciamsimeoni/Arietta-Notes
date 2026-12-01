@@ -2,6 +2,7 @@
 title: "On n'arrive pas les mains vides"
 date: "2026-12-01"
 audio: "/audio/On_n'arrive_pas_les_mains_vides.mp3"
+ogImage: "/onnarrivepaslesmainsvides.png"
 ---
 
 Lorsqu'on est invité à dîner, on se demande généralement ce que l'on pourrait apporter. Une bouteille de vin, des fleurs, une boîte de chocolats… le choix se fait souvent parmi quelques objets familiers, dont la présence semble aller de soi. Nous savons qu'ils feront plaisir et qu'ils conviendront à la plupart des occasions, sans qu'il soit nécessaire de justifier notre choix. Il arrive même que nous les achetions presque machinalement, sans nous interroger sur les raisons qui nous poussent à choisir précisément ces produits.

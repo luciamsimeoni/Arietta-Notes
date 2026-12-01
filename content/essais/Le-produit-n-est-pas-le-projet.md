@@ -2,6 +2,7 @@
 title: "Le produit n'est pas le projet"
 date: "2026-05-01"
 audio: "/audio/Le_produit_n_est_pas_le_ projet_.mp3"
+ogImage: "/Leproduitnestpasleprojet.png"
 ---
 
 Je pensais que fabriquer un produit consistait principalement à résoudre un problème : celui du produit lui-même.
