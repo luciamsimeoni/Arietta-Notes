@@ -62,12 +62,18 @@ export default async function EssaiPage({ params }: Props) {
               <span className="text-[0.65rem] tracking-[0.14em] uppercase text-[#8a7e72]">
                 {essai.readingTime} de lecture
               </span>
-              <AudioPlayer src={essai.audio} />
+              <span className="hidden sm:block">
+                <AudioPlayer src={essai.audio} />
+              </span>
             </div>
 
             <h1 className="font-serif text-[2.4rem] leading-[1.15] text-[#1c1a17] mb-6">
               {essai.title}
             </h1>
+
+            <div className="sm:hidden mb-4">
+              <AudioPlayer src={essai.audio} />
+            </div>
 
             <div
               className="mt-8"
