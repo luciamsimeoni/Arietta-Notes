@@ -17,10 +17,10 @@ export default function ArchivesGrid({ archives }: Props) {
   return (
     <div>
       {/* Filtres */}
-      <div className="flex flex-wrap gap-2 mb-12">
+      <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mb-12">
         <button
           onClick={() => setFiltre(null)}
-          className="text-[0.6rem] tracking-[0.14em] uppercase pb-px transition-colors"
+          className="text-[0.72rem] transition-colors"
           style={{
             color: filtre === null ? "#1c1a17" : "#8a7e72",
             background: "none",
@@ -28,6 +28,7 @@ export default function ArchivesGrid({ archives }: Props) {
             borderBottom: filtre === null ? "1px solid #1c1a17" : "1px solid transparent",
             cursor: "pointer",
             padding: "0 0 2px 0",
+            fontFamily: "var(--font-garamond), Georgia, serif",
           }}
         >
           Tout
@@ -36,7 +37,7 @@ export default function ArchivesGrid({ archives }: Props) {
           <button
             key={cat}
             onClick={() => setFiltre(cat)}
-            className="text-[0.6rem] tracking-[0.14em] uppercase transition-colors"
+            className="text-[0.72rem] transition-colors"
             style={{
               color: filtre === cat ? "#1c1a17" : "#8a7e72",
               background: "none",
@@ -44,6 +45,7 @@ export default function ArchivesGrid({ archives }: Props) {
               borderBottom: filtre === cat ? "1px solid #1c1a17" : "1px solid transparent",
               cursor: "pointer",
               padding: "0 0 2px 0",
+              fontFamily: "var(--font-garamond), Georgia, serif",
             }}
           >
             {cat}

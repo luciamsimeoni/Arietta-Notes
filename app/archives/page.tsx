@@ -18,15 +18,18 @@ export default function ArchivesPage() {
         <Nav />
 
         <main>
-          <header className="mb-14 max-w-[560px]">
-            <h1 className="font-serif text-[2rem] leading-tight text-[#1c1a17] mb-6">
+          <header className="mb-14 text-center">
+            <h1
+              className="font-serif text-[1.1rem] leading-tight text-[#8a7e72] mb-8 tracking-[0.18em] uppercase"
+              style={{ fontWeight: 400 }}
+            >
               Archives
             </h1>
             <p
-              className="text-[0.85rem] leading-relaxed"
-              style={{ color: "#4a3f35", fontFamily: "var(--font-garamond), Georgia, serif" }}
+              className="text-[1rem] leading-[1.65]"
+              style={{ color: "#2a2420", fontFamily: "var(--font-garamond), Georgia, serif", textAlign: "justify", textAlignLast: "center" }}
             >
-              Une bibliothèque documentaire consacrée à l&apos;histoire de la confiserie, de ses machines et de son industrialisation. Les documents rassemblés ici — brevets, catalogues, plans, ouvrages — constituent les sources primaires et secondaires qui nourrissent les recherches en cours.
+              Une bibliothèque documentaire consacrée à l&apos;histoire de la confiserie, de ses machines et de son industrialisation. Les brevets, catalogues, plans et ouvrages rassemblés ici constituent les sources primaires et secondaires sur lesquelles s&apos;appuient les recherches en cours.
             </p>
           </header>
 
