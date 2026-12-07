@@ -80,6 +80,20 @@ export function getArchiveById(id: string): Archive | null {
   };
 }
 
+// ── Lookups inverses (essai → archives / dossiers) ───────────────────────────
+
+export function getArchivesForEssai(essaiSlug: string): ArchiveMeta[] {
+  return getAllArchives().filter(
+    (a) => a.essaisAssocies?.includes(essaiSlug)
+  );
+}
+
+export function getDossiersForEssai(essaiSlug: string): DossierMeta[] {
+  return getAllDossiers().filter(
+    (d) => d.essaisAssocies?.includes(essaiSlug)
+  );
+}
+
 // ── Dossiers ─────────────────────────────────────────────────────────────────
 
 export function getAllDossiers(inclureBrouillons = false): DossierMeta[] {
