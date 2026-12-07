@@ -31,8 +31,10 @@ dossiers:
 #   - "Pourquoi-lindustrie"   # à activer quand l'essai sera publié
 
 # Suivi interne
-# autorisationReproduction: "Obtenue — commande passée auprès de l'INPI"
-# dateReception: "En attente des fichiers haute définition"
+# autorisationReproduction: "Obtenue — autorisation de réutilisation accordée par l'INPI"
+# fichiersBasseDef: "Trois planches conservées dans fichiers-originaux/ (numérisations portail INPI)"
+# commandeHauteDef: "En cours — dossier complet commandé auprès de l'INPI"
+# essaiAssocie: "Pourquoi l'industrie ? — trois planches sélectionnées pour illustrer l'essai (à publier)"
 
 brouillon: true
 ---
