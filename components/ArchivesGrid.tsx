@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import type { ArchiveMeta, ArchiveCategorie } from "@/lib/archives";
-import { CATEGORIES } from "@/lib/archives";
+import type { ArchiveMeta, ArchiveCategorie } from "@/lib/archives-types";
+import { CATEGORIES } from "@/lib/archives-types";
 
 interface Props {
   archives: ArchiveMeta[];
