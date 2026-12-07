@@ -26,10 +26,12 @@ lienSource: "https://..."
 credits: "© Nom de l'institution"
 conditions: "Domaine public"        # ou : CC BY, tous droits réservés…
 
-# ── Reproductions (chemins vers les images dans public/archives/) ─────────────
-reproductions:
-  - "/archives/nom-du-fichier-1.jpg"
-  - "/archives/nom-du-fichier-2.jpg"
+# ── Reproductions pour écran (public/archives/[dossier]/) ────────────────────
+# JPG/PNG optimisés uniquement. Les originaux haute définition restent dans le dossier privé.
+# imagePrincipale: "/archives/nom-du-dossier/image-principale.jpg"
+# reproductions:
+#   - "/archives/nom-du-dossier/dessin-01.jpg"
+#   - "/archives/nom-du-dossier/dessin-02.jpg"
 
 # ── Liens internes ───────────────────────────────────────────────────────────
 dossiers:

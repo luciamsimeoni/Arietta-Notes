@@ -30,7 +30,6 @@ export interface ArchiveMeta {
   essaisAssocies?: string[];
   imagePrincipale?: string;
   reproductions?: string[];
-  pdf?: string;
   dossiers?: string[];
   brouillon?: boolean;
 }

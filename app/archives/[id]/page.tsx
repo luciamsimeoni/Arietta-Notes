@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import { getAllArchives, getArchiveById, getAllDossiers } from "@/lib/archives";
+import ArchiveGalerie from "@/components/ArchiveGalerie";
 import { getAllEssais } from "@/lib/essais";
 import type { Metadata } from "next";
 
@@ -108,14 +109,7 @@ export default async function ArchivePage({ params }: Props) {
           {/* Image principale */}
           {archive.imagePrincipale && (
             <div className="mb-10">
-              <a href={archive.imagePrincipale} target="_blank" rel="noopener noreferrer" title="Agrandir">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={archive.imagePrincipale}
-                  alt={archive.titre}
-                  style={{ width: "100%", display: "block", border: "1px solid #e8e0d8" }}
-                />
-              </a>
+              <ArchiveGalerie images={[archive.imagePrincipale]} titre={archive.titre} />
             </div>
           )}
 
@@ -128,66 +122,13 @@ export default async function ArchivePage({ params }: Props) {
             </div>
           )}
 
-          {/* Galerie des dessins techniques */}
+          {/* Galerie des dessins et reproductions */}
           {archive.reproductions && archive.reproductions.length > 0 && (
             <section className="mb-10">
               <h2 className="text-[0.58rem] tracking-[0.14em] uppercase mb-4" style={{ color: "#8a7e72" }}>
                 Dessins et reproductions
               </h2>
-              <div className={`grid gap-3 ${archive.reproductions.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}>
-                {archive.reproductions.map((src, i) => (
-                  <a key={i} href={src} target="_blank" rel="noopener noreferrer" title="Ouvrir en haute définition">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={src}
-                      alt={`Reproduction ${i + 1} — ${archive.titre}`}
-                      style={{
-                        width: "100%",
-                        display: "block",
-                        border: "1px solid #e8e0d8",
-                        cursor: "zoom-in",
-                      }}
-                    />
-                  </a>
-                ))}
-              </div>
-              <p className="mt-2 text-[0.62rem]" style={{ color: "#b0a496", fontFamily: "var(--font-garamond), Georgia, serif" }}>
-                Cliquer sur une image pour l'ouvrir en haute définition.
-              </p>
-            </section>
-          )}
-
-          {/* Visionneuse PDF */}
-          {archive.pdf && (
-            <section className="mb-10">
-              <div className="flex items-baseline justify-between mb-3">
-                <h2 className="text-[0.58rem] tracking-[0.14em] uppercase" style={{ color: "#8a7e72" }}>
-                  Document intégral
-                </h2>
-                <a
-                  href={archive.pdf}
-                  download
-                  className="text-[0.62rem] tracking-[0.1em] uppercase hover:opacity-60 transition-opacity"
-                  style={{
-                    color: "#4a3f35",
-                    textDecoration: "none",
-                    border: "1px solid #d8cfc4",
-                    padding: "2px 10px",
-                    fontFamily: "var(--font-garamond), Georgia, serif",
-                  }}
-                >
-                  Télécharger ↓
-                </a>
-              </div>
-              <div style={{ border: "1px solid #e8e0d8", backgroundColor: "#f0ebe4" }}>
-                <iframe
-                  src={`${archive.pdf}#toolbar=1&navpanes=0&scrollbar=1`}
-                  width="100%"
-                  height="520"
-                  style={{ display: "block", border: "none" }}
-                  title={`Brevet — ${archive.titre}`}
-                />
-              </div>
+              <ArchiveGalerie images={archive.reproductions} titre={archive.titre} />
             </section>
           )}
 
