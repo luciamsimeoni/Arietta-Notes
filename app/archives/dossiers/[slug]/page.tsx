@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const dossier = getDossierBySlug(slug);
   if (!dossier) return {};
   return {
-    title: `${dossier.titre} — Archives Arietta`,
+    title: `${dossier.titre} · Archives Arietta`,
     robots: { index: false, follow: false },
   };
 }

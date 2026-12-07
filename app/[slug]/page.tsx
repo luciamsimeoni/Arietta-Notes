@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const essai = getEssaiBySlug(slug);
   if (!essai) return {};
   return {
-    title: `${essai.title} — Arietta Confetteria`,
+    title: `${essai.title} · Arietta Confetteria`,
     description: essai.extrait,
     openGraph: {
       title: essai.title,

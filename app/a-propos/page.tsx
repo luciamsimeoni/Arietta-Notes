@@ -3,7 +3,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "À propos — Lucia Simeoni",
+  title: "À propos · Lucia Simeoni",
   description: "Lucia Simeoni — créatrice de la marque Arietta.",
 };
 

@@ -5,7 +5,7 @@ import { getAllEssais } from "@/lib/essais";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Notes — Arietta Confetteria",
+  title: "Notes · Arietta Confetteria",
   description: "Toutes les notes d'Arietta Confetteria.",
 };
 

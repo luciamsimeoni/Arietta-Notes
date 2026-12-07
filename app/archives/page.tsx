@@ -4,7 +4,7 @@ import { getAllArchives, getAllDossiers } from "@/lib/archives";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Archives — Arietta Confetteria",
+  title: "Archives · Arietta Confetteria",
   description: "Bibliothèque documentaire consacrée à l'histoire de la confiserie, de ses machines et de son industrialisation.",
   robots: { index: false, follow: false },
 };
@@ -19,9 +19,9 @@ export default function ArchivesPage() {
         <Nav />
 
         <main>
-          <header className="mb-14 text-center">
+          <header className="mb-8 text-center">
             <h1
-              className="font-serif text-[1.1rem] leading-tight text-[#8a7e72] mb-8 tracking-[0.18em] uppercase"
+              className="font-serif text-[1.1rem] leading-tight text-[#8a7e72] mb-6 tracking-[0.18em] uppercase"
               style={{ fontWeight: 400 }}
             >
               Archives

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const archive = getArchiveById(id);
   if (!archive) return {};
   return {
-    title: `${archive.titre} — Archives Arietta`,
+    title: `${archive.titre} · Archives Arietta`,
     robots: { index: false, follow: false },
   };
 }

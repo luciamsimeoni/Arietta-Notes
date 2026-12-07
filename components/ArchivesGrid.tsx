@@ -43,7 +43,7 @@ export default function ArchivesGrid({ archives, dossiers }: Props) {
   return (
     <div>
       {/* Onglets */}
-      <div className="flex justify-center gap-8 mb-10">
+      <div className="flex justify-center gap-8 mb-8">
         <button style={btnOnglet(onglet === "documents")} onClick={() => setOnglet("documents")}>
           Documents
         </button>
