@@ -1,6 +1,6 @@
 import Nav from "@/components/Nav";
 import ArchivesGrid from "@/components/ArchivesGrid";
-import { getAllArchives } from "@/lib/archives";
+import { getAllArchives, getAllDossiers } from "@/lib/archives";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 
 export default function ArchivesPage() {
   const archives = getAllArchives();
+  const dossiers = getAllDossiers();
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#f9f5f1" }}>
@@ -33,7 +34,7 @@ export default function ArchivesPage() {
             </p>
           </header>
 
-          <ArchivesGrid archives={archives} />
+          <ArchivesGrid archives={archives} dossiers={dossiers} />
         </main>
 
         <footer className="mt-24 pb-10" />

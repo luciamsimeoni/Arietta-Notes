@@ -1,25 +1,33 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import type { ArchiveCategorie, ArchiveMeta } from "./archives-types";
+import type { ArchiveCategorie, ArchiveMeta, DossierMeta } from "./archives-types";
 
-export type { ArchiveCategorie, ArchiveMeta } from "./archives-types";
+export type { ArchiveCategorie, ArchiveMeta, DossierMeta } from "./archives-types";
 export { CATEGORIES } from "./archives-types";
 
 const ARCHIVES_DIR = path.join(process.cwd(), "content/archives");
+const DOCUMENTS_DIR = path.join(ARCHIVES_DIR, "documents");
+const DOSSIERS_DIR = path.join(ARCHIVES_DIR, "dossiers");
 
 export interface Archive extends ArchiveMeta {
   description: string;
 }
 
-export function getAllArchives(): ArchiveMeta[] {
-  if (!fs.existsSync(ARCHIVES_DIR)) return [];
-  const files = fs.readdirSync(ARCHIVES_DIR).filter((f) => f.endsWith(".md"));
+export interface Dossier extends DossierMeta {
+  contenu: string;
+}
+
+// ── Documents ────────────────────────────────────────────────────────────────
+
+export function getAllArchives(inclureBrouillons = false): ArchiveMeta[] {
+  if (!fs.existsSync(DOCUMENTS_DIR)) return [];
+  const files = fs.readdirSync(DOCUMENTS_DIR).filter((f) => f.endsWith(".md"));
 
   return files
     .map((filename) => {
       const id = filename.replace(/\.md$/, "");
-      const raw = fs.readFileSync(path.join(ARCHIVES_DIR, filename), "utf-8");
+      const raw = fs.readFileSync(path.join(DOCUMENTS_DIR, filename), "utf-8");
       const { data } = matter(raw);
       return {
         id,
@@ -34,13 +42,16 @@ export function getAllArchives(): ArchiveMeta[] {
         conditions: data.conditions as string | undefined,
         essaisAssocies: data.essaisAssocies as string[] | undefined,
         reproductions: data.reproductions as string[] | undefined,
+        dossiers: data.dossiers as string[] | undefined,
+        brouillon: data.brouillon as boolean | undefined,
       };
     })
+    .filter((a) => inclureBrouillons || !a.brouillon)
     .sort((a, b) => (a.date && b.date ? (a.date < b.date ? 1 : -1) : 0));
 }
 
 export function getArchiveById(id: string): Archive | null {
-  const filePath = path.join(ARCHIVES_DIR, `${id}.md`);
+  const filePath = path.join(DOCUMENTS_DIR, `${id}.md`);
   if (!fs.existsSync(filePath)) return null;
 
   const raw = fs.readFileSync(filePath, "utf-8");
@@ -59,6 +70,49 @@ export function getArchiveById(id: string): Archive | null {
     conditions: data.conditions as string | undefined,
     essaisAssocies: data.essaisAssocies as string[] | undefined,
     reproductions: data.reproductions as string[] | undefined,
+    dossiers: data.dossiers as string[] | undefined,
+    brouillon: data.brouillon as boolean | undefined,
     description: content.trim(),
+  };
+}
+
+// ── Dossiers ─────────────────────────────────────────────────────────────────
+
+export function getAllDossiers(inclureBrouillons = false): DossierMeta[] {
+  if (!fs.existsSync(DOSSIERS_DIR)) return [];
+  const files = fs.readdirSync(DOSSIERS_DIR).filter((f) => f.endsWith(".md"));
+
+  return files
+    .map((filename) => {
+      const slug = filename.replace(/\.md$/, "");
+      const raw = fs.readFileSync(path.join(DOSSIERS_DIR, filename), "utf-8");
+      const { data } = matter(raw);
+      return {
+        slug,
+        titre: data.titre as string,
+        description: data.description as string | undefined,
+        documents: (data.documents as string[] | undefined) ?? [],
+        essaisAssocies: data.essaisAssocies as string[] | undefined,
+        brouillon: data.brouillon as boolean | undefined,
+      };
+    })
+    .filter((d) => inclureBrouillons || !d.brouillon);
+}
+
+export function getDossierBySlug(slug: string): Dossier | null {
+  const filePath = path.join(DOSSIERS_DIR, `${slug}.md`);
+  if (!fs.existsSync(filePath)) return null;
+
+  const raw = fs.readFileSync(filePath, "utf-8");
+  const { data, content } = matter(raw);
+
+  return {
+    slug,
+    titre: data.titre as string,
+    description: data.description as string | undefined,
+    documents: (data.documents as string[] | undefined) ?? [],
+    essaisAssocies: data.essaisAssocies as string[] | undefined,
+    brouillon: data.brouillon as boolean | undefined,
+    contenu: content.trim(),
   };
 }

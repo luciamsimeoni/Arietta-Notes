@@ -28,4 +28,15 @@ export interface ArchiveMeta {
   conditions?: string;
   essaisAssocies?: string[];
   reproductions?: string[];
+  dossiers?: string[];
+  brouillon?: boolean;
+}
+
+export interface DossierMeta {
+  slug: string;
+  titre: string;
+  description?: string;
+  documents: string[];
+  essaisAssocies?: string[];
+  brouillon?: boolean;
 }
