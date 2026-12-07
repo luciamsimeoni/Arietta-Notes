@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
 import ArchivesGrid from "@/components/ArchivesGrid";
+import NewsletterForm from "@/components/NewsletterForm";
 import { getAllArchives, getAllDossiers } from "@/lib/archives";
 import type { Metadata } from "next";
 
@@ -37,7 +38,10 @@ export default function ArchivesPage() {
           <ArchivesGrid archives={archives} dossiers={dossiers} />
         </main>
 
-        <footer className="mt-24 pb-10" />
+        <footer className="mt-24 pb-10">
+          <NewsletterForm />
+          <p className="text-[0.6rem] tracking-[0.12em] uppercase text-[#8a7e72] mt-8 text-center">© Lucia Simeoni, 2026</p>
+        </footer>
       </div>
     </div>
   );
