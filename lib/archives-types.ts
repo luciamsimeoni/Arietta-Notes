@@ -28,7 +28,9 @@ export interface ArchiveMeta {
   credits?: string;
   conditions?: string;
   essaisAssocies?: string[];
+  imagePrincipale?: string;
   reproductions?: string[];
+  pdf?: string;
   dossiers?: string[];
   brouillon?: boolean;
 }
