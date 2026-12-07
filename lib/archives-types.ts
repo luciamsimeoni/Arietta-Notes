@@ -1,18 +1,18 @@
 export type ArchiveCategorie =
   | "Brevets et dessins techniques"
   | "Machines et équipements"
-  | "Catalogues de constructeurs"
+  | "Catalogues commerciaux"
   | "Manufactures et usines"
   | "Ouvrages et publications"
-  | "Conditionnement et emballages";
+  | "Emballages et objets publicitaires";
 
 export const CATEGORIES: ArchiveCategorie[] = [
   "Brevets et dessins techniques",
   "Machines et équipements",
-  "Catalogues de constructeurs",
+  "Catalogues commerciaux",
   "Manufactures et usines",
   "Ouvrages et publications",
-  "Conditionnement et emballages",
+  "Emballages et objets publicitaires",
 ];
 
 export interface ArchiveMeta {
@@ -21,6 +21,7 @@ export interface ArchiveMeta {
   date?: string;
   auteur?: string;
   categorie: ArchiveCategorie;
+  motsCles?: string[];
   institution?: string;
   cote?: string;
   lienSource?: string;
