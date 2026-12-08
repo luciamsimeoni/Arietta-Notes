@@ -36,13 +36,6 @@ body {
   -webkit-hyphens: auto;
 }
 
-@media (max-width: 640px) {
-  .prose-essai {
-    text-align: left;
-    hyphens: none;
-    -webkit-hyphens: none;
-  }
-}
 
 /* ─── Prose archive descriptions ─── */
 .prose-archive {
@@ -62,14 +55,6 @@ body {
   -webkit-hyphens: auto;
 }
 
-@media (max-width: 640px) {
-  .prose-archive,
-  .prose-archive p {
-    text-align: left;
-    hyphens: none;
-    -webkit-hyphens: none;
-  }
-}
 
 .prose-essai p {
   margin-bottom: 0.9em;
