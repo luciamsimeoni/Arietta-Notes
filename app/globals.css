@@ -25,6 +25,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ─── Pas de césure sur l'ensemble du site ─── */
+* {
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
 /* ─── Prose essay body ─── */
 .prose-essai {
   font-size: 1.2rem;
@@ -32,8 +38,6 @@ body {
   color: #2a2320;
   font-family: var(--font-garamond), Georgia, serif;
   text-align: justify;
-  hyphens: auto;
-  -webkit-hyphens: auto;
 }
 
 
@@ -44,15 +48,11 @@ body {
   color: #2a2420;
   font-family: var(--font-garamond), Georgia, serif;
   text-align: justify;
-  hyphens: auto;
-  -webkit-hyphens: auto;
 }
 
 .prose-archive p {
   margin-bottom: 0.9em;
   text-align: justify;
-  hyphens: auto;
-  -webkit-hyphens: auto;
 }
 
 

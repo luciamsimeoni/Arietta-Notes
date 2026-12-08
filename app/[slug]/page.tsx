@@ -163,7 +163,7 @@ export default async function EssaiPage({ params }: Props) {
           </section>
         )}
 
-        <footer className="mt-16 pb-12 border-t border-[#d8cfc4] pt-8">
+        <footer className="mt-10 pb-12 border-t border-[#d8cfc4] pt-8">
           <Link
             href="/"
             className="text-[0.65rem] tracking-[0.14em] uppercase text-[#8a7e72] link-rose"

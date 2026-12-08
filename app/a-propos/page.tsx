@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
 import Image from "next/image";
+import Link from "next/link";
 import NewsletterForm from "@/components/NewsletterForm";
 import type { Metadata } from "next";
 
@@ -14,29 +15,52 @@ export default function APropos() {
       <div className="max-w-[720px] mx-auto px-8">
         <Nav />
 
-        <main className="max-w-[560px] -mt-6">
-          {/* Photo */}
-          <div className="mb-6">
-            <Image
-              src="/PhotoRond.png"
-              alt="Lucia Simeoni"
-              width={150}
-              height={150}
-              className="rounded-full object-cover"
-              style={{ width: 150, height: 150 }}
-            />
+        <main style={{ maxWidth: 560, margin: "0 auto" }}>
+
+          {/* Deux colonnes : portrait | trois premiers paragraphes */}
+          <div className="flex flex-col sm:flex-row sm:gap-8 gap-7 mb-6">
+
+            {/* Portrait */}
+            <div className="shrink-0 sm:w-[28%] w-full">
+              <Image
+                src="/PhotoRond.png"
+                alt="Lucia Simeoni"
+                width={400}
+                height={520}
+                className="w-full block"
+                style={{ objectFit: "cover", objectPosition: "top" }}
+                unoptimized
+              />
+            </div>
+
+            {/* Trois premiers paragraphes */}
+            <div
+              className="prose-archive flex-1"
+              style={{ display: "flex", flexDirection: "column", gap: "0.75em" }}
+            >
+              <p style={{ marginBottom: 0 }}>
+                Je m&apos;appelle Lucia Simeoni.
+              </p>
+              <p style={{ marginBottom: 0 }}>
+                Je développe actuellement Arietta Confetteria, un projet de confiserie industrielle.
+              </p>
+              <p style={{ marginBottom: 0 }}>
+                J&apos;écris ici sur les recherches, les réflexions et les décisions qui accompagnent sa création. Ces textes sont aussi une manière de garder une trace de ce que je pense aujourd&apos;hui, avant de savoir ce qu&apos;il en restera dans quelques années.
+              </p>
+            </div>
           </div>
 
-          {/* Texte */}
-          <div className="prose-essai mb-10" style={{ display: "flex", flexDirection: "column", gap: "0.9em" }}>
+          {/* Quatrième paragraphe — pleine largeur */}
+          <div className="prose-archive mb-10">
             <p style={{ marginBottom: 0 }}>
-              Je m&apos;appelle Lucia Simeoni.
-            </p>
-            <p style={{ marginBottom: 0 }}>
-              Je développe actuellement Arietta Confetteria, un projet de confiserie industrielle.
-            </p>
-            <p style={{ marginBottom: 0 }}>
-              J&apos;écris ici sur les recherches et les décisions qui accompagnent sa création. Ces textes sont aussi une manière de garder une trace de ce que je pense aujourd&apos;hui, avant de savoir ce qu&apos;il en restera dans quelques années.
+              Au fil de mes recherches, je rassemble également des documents historiques consacrés à la confiserie, à ses machines et à l&apos;évolution de ses modes de production. Une partie de cette documentation est accessible dans la rubrique{" "}
+              <Link
+                href="/archives"
+                style={{ color: "inherit", borderBottom: "1px solid #c8bfb4", paddingBottom: "1px", textDecoration: "none" }}
+              >
+                Archives
+              </Link>
+              , une bibliothèque que j&apos;enrichis progressivement au gré de mes découvertes et de mes échanges avec les institutions qui conservent ces documents.
             </p>
           </div>
 
@@ -67,7 +91,7 @@ export default function APropos() {
           </div>
         </main>
 
-        <footer className="mt-24 pb-10">
+        <footer className="mt-10 pb-10">
           <NewsletterForm />
           <p className="text-[0.6rem] tracking-[0.12em] uppercase text-[#8a7e72] mt-8 text-center">© Lucia Simeoni, 2026</p>
         </footer>

@@ -9,8 +9,8 @@
 - **Exception stricte** : ne jamais modifier la ponctuation des titres historiques originaux, citations ou transcriptions d'archives.
 
 ## Typographie et mise en page
-- Paragraphes des essais et descriptions documentaires : **justifiés sur desktop** (`text-align: justify; hyphens: auto`), `lang="fr"` déjà présent sur `<html>`.
-- Sur mobile (`max-width: 640px`) : alignement à gauche, pas de césure (`text-align: left; hyphens: none`).
+- Paragraphes des essais et descriptions documentaires : **justifiés** (`text-align: justify`) sur desktop et mobile.
+- **Aucune césure automatique sur l'ensemble du site** : `hyphens: none; -webkit-hyphens: none` appliqué globalement via `* {}` dans `globals.css`. Ne jamais réactiver `hyphens: auto` localement, ni dans les classes `.prose-*`, ni en inline style, ni dans aucun composant.
 - Classes CSS à utiliser : `.prose-essai` (essais), `.prose-archive` (descriptions documentaires archives).
 
 ## Archives
