@@ -13,7 +13,7 @@ institution: "Institut national de la propriété industrielle (INPI)"
 cote: "Brevet n° 2980"
 lienSource: "https://archives.inpi.fr:443/ark:55749/1ef0420c0c456a42a5f60050568c1d46.moteur=arko_default_63f395e1547dd"
 credits: "Archives Institut national de la propriété industrielle"
-conditions: "Reproduction autorisée — autorisation obtenue auprès de l'INPI"
+conditions: "Reproduction autorisée · autorisation obtenue auprès de l'INPI"
 
 # Reproductions haute définition (à déposer dans public/archives/bassine-peysson/)
 # imagePrincipale: "/archives/bassine-peysson/image-principale.jpg"

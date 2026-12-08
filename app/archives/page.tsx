@@ -28,8 +28,8 @@ export default function ArchivesPage() {
               Archives
             </h1>
             <p
-              className="text-[1rem] leading-[1.65]"
-              style={{ color: "#2a2420", fontFamily: "var(--font-garamond), Georgia, serif", textAlign: "justify", textAlignLast: "center" }}
+              className="prose-archive text-[1rem] leading-[1.65]"
+              style={{ color: "#2a2420", fontFamily: "var(--font-garamond), Georgia, serif" }}
             >
               Une bibliothèque documentaire consacrée à l&apos;histoire de la confiserie, de ses machines et de son industrialisation. Les brevets, catalogues, plans et ouvrages rassemblés ici constituent les sources primaires et secondaires sur lesquelles s&apos;appuient les recherches en cours.
             </p>

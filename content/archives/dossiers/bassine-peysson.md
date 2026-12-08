@@ -1,6 +1,6 @@
 ---
 titre: "La bassine Peysson"
-description: "Le brevet de 1846 et ses traces matérielles — de l'INPI au Musée des Arts et Métiers."
+description: "Le brevet de 1846 et ses traces matérielles, de l'INPI au Musée des Arts et Métiers."
 
 documents:
   - "brevet-peysson-1846"

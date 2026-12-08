@@ -18,6 +18,7 @@ export const CATEGORIES: ArchiveCategorie[] = [
 export interface ArchiveMeta {
   id: string;
   titre: string;
+  nature?: string;
   date?: string;
   auteur?: string;
   categorie: ArchiveCategorie;

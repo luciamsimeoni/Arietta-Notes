@@ -1,18 +1,26 @@
 ---
 titre: "L'industrie des fruits confits à Apt"
-
-# Documents à associer (à renseigner au fur et à mesure des notices créées)
-documents: []
-
+documents:
+  - "carte-postale-atelier-triage-apt"
+  - "carte-postale-fabrication-apt"
+  - "carte-postale-emballage-apt"
+  - "etiquette-barrielle-aine-apt"
+  - "etiquette-aptesienne-jaumard-freres"
+  - "etiquette-mon-regal-jullien-ouvier"
+  - "etiquette-marliagues-freres-apt"
+  - "coffrets-bois-fruits-confits-jaumard"
+  - "machines-industrielles-musee-apt"
+  - "bassine-cuivre-bascule-musee-apt"
+  - "vues-salle-musee-apt"
+  - "recipients-plateaux-egouttage-apt"
 # essaisAssocies:
-#   - "Pourquoi-lindustrie"   # à activer quand l'essai sera publié
-
-# Suivi interne
-# autorisationReproduction: "Accordée — mention obligatoire : « Musée d'Apt (84) »"
+#   - "pourquoi-lindustrie"
+# autorisationReproduction: "Accordée · mention obligatoire : « Musée d'Apt (84) »"
 # contactInstitution: "Musée d'Apt, Apt (84)"
-# precisionDocumentaires: "En attente de confirmation du musée"
-# fichierOriginaux: "14 illustrations reçues — conservées dans fichiers-originaux/"
-
-brouillon: true
+# fichierOriginaux: "14 illustrations reçues, conservées dans fichiers-originaux/"
+brouillon: false
 ---
 
+Ce dossier documentaire rassemble des cartes postales anciennes, des étiquettes commerciales et des photographies d'équipements conservés au Musée d'Apt. Ces documents permettent d'étudier l'évolution des moyens de production de l'industrie des fruits confits ainsi que les pratiques de conditionnement et de commercialisation développées par les confiseurs aptésiens.
+
+Les illustrations ont été communiquées par le Musée d'Apt, que je remercie pour sa contribution à ces recherches et pour son autorisation de reproduction.

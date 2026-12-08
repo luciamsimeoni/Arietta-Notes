@@ -115,9 +115,9 @@ export default async function ArchivePage({ params }: Props) {
 
           {/* Description */}
           {archive.description && (
-            <div className="mb-10 text-[0.9rem] leading-relaxed" style={{ color: "#2a2420", fontFamily: "var(--font-garamond), Georgia, serif" }}>
+            <div className="prose-archive mb-10">
               {archive.description.split("\n\n").map((para, i) => (
-                <p key={i} style={{ marginBottom: "0.9em" }}>{para}</p>
+                <p key={i}>{para}</p>
               ))}
             </div>
           )}

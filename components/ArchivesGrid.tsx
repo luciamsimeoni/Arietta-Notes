@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { ArchiveMeta, ArchiveCategorie, DossierMeta } from "@/lib/archives-types";
 import { CATEGORIES } from "@/lib/archives-types";
 
@@ -73,35 +74,72 @@ export default function ArchivesGrid({ archives, dossiers }: Props) {
           ) : (
             <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
               {visibles.map((archive) => (
-                <li key={archive.id} style={{ borderTop: "1px solid #e8e0d8", paddingTop: "1.4rem", paddingBottom: "1.4rem" }}>
+                <li key={archive.id} style={{ borderTop: "1px solid #e8e0d8", paddingTop: "1.2rem", paddingBottom: "1.2rem" }}>
                   <Link href={`/archives/${archive.id}`} style={{ textDecoration: "none", display: "block" }}>
-                    <div className="flex items-baseline justify-between gap-6 mb-1">
-                      <span
-                        className="font-serif text-[1.05rem] leading-snug text-[#1c1a17]"
-                        style={{ transition: "color 0.15s" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.color = "#7a5c2e")}
-                        onMouseLeave={(e) => (e.currentTarget.style.color = "#1c1a17")}
-                      >
-                        {archive.titre}
-                      </span>
-                      {archive.date && (
-                        <span className="text-[0.6rem] tracking-[0.1em] uppercase shrink-0" style={{ color: "#8a7e72" }}>
-                          {archive.date}
-                        </span>
+                    <div className="flex items-start gap-4">
+                      {/* Vignette */}
+                      {archive.imagePrincipale && (
+                        <div
+                          style={{
+                            flexShrink: 0,
+                            width: 72,
+                            height: 52,
+                            backgroundColor: "#ede7df",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            overflow: "hidden",
+                          }}
+                        >
+                          <Image
+                            src={archive.imagePrincipale}
+                            alt=""
+                            width={72}
+                            height={52}
+                            style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                            unoptimized
+                          />
+                        </div>
                       )}
-                    </div>
-                    <div className="flex items-baseline gap-3">
-                      <span className="text-[0.68rem]" style={{ color: "#b0a496", fontFamily: "var(--font-garamond), Georgia, serif" }}>
-                        {archive.categorie}
-                      </span>
-                      {archive.auteur && (
-                        <>
-                          <span style={{ color: "#d8cfc4", fontSize: "0.6rem" }}>·</span>
-                          <span className="text-[0.68rem]" style={{ color: "#b0a496", fontFamily: "var(--font-garamond), Georgia, serif" }}>
-                            {archive.auteur}
+                      {/* Texte */}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-baseline justify-between gap-6 mb-1">
+                          <span
+                            className="font-serif text-[1.05rem] leading-snug text-[#1c1a17]"
+                            style={{ transition: "color 0.15s" }}
+                            onMouseEnter={(e) => (e.currentTarget.style.color = "#7a5c2e")}
+                            onMouseLeave={(e) => (e.currentTarget.style.color = "#1c1a17")}
+                          >
+                            {archive.titre}
                           </span>
-                        </>
-                      )}
+                          {archive.date && (
+                            <span className="text-[0.6rem] tracking-[0.1em] uppercase shrink-0" style={{ color: "#6a5a4e" }}>
+                              {archive.date}
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0">
+                          {archive.nature && (
+                            <span className="text-[0.68rem]" style={{ color: "#6a5a4e", fontFamily: "var(--font-garamond), Georgia, serif" }}>
+                              {archive.nature}
+                            </span>
+                          )}
+                          {archive.nature && (
+                            <span style={{ color: "#c8bfb4", fontSize: "0.6rem" }}>·</span>
+                          )}
+                          <span className="text-[0.68rem]" style={{ color: "#6a5a4e", fontFamily: "var(--font-garamond), Georgia, serif" }}>
+                            {archive.categorie}
+                          </span>
+                          {archive.auteur && (
+                            <>
+                              <span style={{ color: "#c8bfb4", fontSize: "0.6rem" }}>·</span>
+                              <span className="text-[0.68rem]" style={{ color: "#6a5a4e", fontFamily: "var(--font-garamond), Georgia, serif" }}>
+                                {archive.auteur}
+                              </span>
+                            </>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   </Link>
                 </li>
@@ -132,7 +170,7 @@ export default function ArchivesGrid({ archives, dossiers }: Props) {
                       >
                         {dossier.titre}
                       </span>
-                      <span className="text-[0.6rem] tracking-[0.1em] shrink-0" style={{ color: "#b0a496", fontFamily: "var(--font-garamond), Georgia, serif" }}>
+                      <span className="text-[0.6rem] tracking-[0.1em] shrink-0" style={{ color: "#6a5a4e", fontFamily: "var(--font-garamond), Georgia, serif" }}>
                         {dossier.documents.length} document{dossier.documents.length !== 1 ? "s" : ""}
                       </span>
                     </div>

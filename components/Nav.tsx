@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export default function Nav() {
   return (
-    <header className="flex items-baseline justify-between pt-10 pb-0 mb-14">
-      <div className="flex items-baseline gap-3 flex-wrap">
+    <header className="flex flex-wrap items-baseline justify-between gap-y-3 pt-10 pb-0 mb-14">
+      <div className="flex items-baseline gap-3">
         <Link
           href="/"
           className="font-serif text-[1.6rem] sm:text-[2.1rem] leading-none tracking-tight text-[#1c1a17] hover:opacity-70 transition-opacity whitespace-nowrap"
@@ -17,10 +17,16 @@ export default function Nav() {
           Notes
         </span>
       </div>
-      <nav>
+      <nav className="flex items-baseline gap-6">
+        <Link
+          href="/archives"
+          className="text-[0.72rem] tracking-[0.12em] uppercase text-[#1c1a17] border-b border-[#1c1a17] pb-px hover:opacity-50 transition-opacity whitespace-nowrap"
+        >
+          Archives
+        </Link>
         <Link
           href="/a-propos"
-          className="text-[0.72rem] tracking-[0.12em] uppercase text-[#1c1a17] border-b border-[#1c1a17] pb-px hover:opacity-50 transition-opacity"
+          className="text-[0.72rem] tracking-[0.12em] uppercase text-[#1c1a17] border-b border-[#1c1a17] pb-px hover:opacity-50 transition-opacity whitespace-nowrap"
         >
           À propos
         </Link>

@@ -32,7 +32,43 @@ body {
   color: #2a2320;
   font-family: var(--font-garamond), Georgia, serif;
   text-align: justify;
-  hyphens: none;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+@media (max-width: 640px) {
+  .prose-essai {
+    text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
+}
+
+/* ─── Prose archive descriptions ─── */
+.prose-archive {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: #2a2420;
+  font-family: var(--font-garamond), Georgia, serif;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.prose-archive p {
+  margin-bottom: 0.9em;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+@media (max-width: 640px) {
+  .prose-archive,
+  .prose-archive p {
+    text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
 }
 
 .prose-essai p {

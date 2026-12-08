@@ -32,6 +32,7 @@ export function getAllArchives(inclureBrouillons = false): ArchiveMeta[] {
       return {
         id,
         titre: data.titre as string,
+        nature: data.nature as string | undefined,
         date: data.date as string | undefined,
         auteur: data.auteur as string | undefined,
         categorie: data.categorie as ArchiveCategorie,
@@ -62,6 +63,7 @@ export function getArchiveById(id: string): Archive | null {
   return {
     id,
     titre: data.titre as string,
+    nature: data.nature as string | undefined,
     date: data.date as string | undefined,
     auteur: data.auteur as string | undefined,
     categorie: data.categorie as ArchiveCategorie,
