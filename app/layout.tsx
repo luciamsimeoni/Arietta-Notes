@@ -36,7 +36,7 @@ export default function RootLayout({
       <body
         className="min-h-full"
         style={{
-          backgroundColor: "#f8f2f1",
+          backgroundColor: "#f9f4ee",
           fontFamily: "var(--font-garamond), Georgia, serif",
         }}
       >

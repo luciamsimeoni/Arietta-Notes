@@ -2,7 +2,7 @@
 
 @theme {
   --font-serif: var(--font-garamond), Georgia, "Times New Roman", serif;
-  --color-bg: #f9f5f1;
+  --color-bg: #f9f4ee;
   --color-text: #1c1a17;
   --color-muted: #8a7e72;
   --color-gold: #9e7e52;
@@ -14,11 +14,11 @@
 }
 
 html {
-  background-color: #f9f5f1;
+  background-color: #f9f4ee;
 }
 
 body {
-  background-color: #f9f5f1;
+  background-color: #f9f4ee;
   color: #1c1a17;
   font-family: var(--font-garamond), Georgia, "Times New Roman", serif;
   -webkit-font-smoothing: antialiased;

@@ -12,7 +12,7 @@ export default function OgImage() {
         style={{
           width: "100%",
           height: "100%",
-          backgroundColor: "#f9f5f1",
+          backgroundColor: "#f9f4ee",
           display: "flex",
           alignItems: "center",
           paddingLeft: 80,

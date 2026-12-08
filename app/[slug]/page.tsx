@@ -54,7 +54,7 @@ export default async function EssaiPage({ params }: Props) {
   const aDesArchives = archivesAssociees.length > 0 || dossiersAssocies.length > 0;
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#f9f5f1" }}>
+    <div className="min-h-screen" style={{ backgroundColor: "#f9f4ee" }}>
       <ReadTracker slug={essai.slug} />
       <div className="max-w-[720px] mx-auto px-8">
         <Nav />

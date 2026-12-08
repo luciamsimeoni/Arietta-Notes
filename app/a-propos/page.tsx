@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function APropos() {
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#f9f5f1" }}>
+    <div className="min-h-screen" style={{ backgroundColor: "#f9f4ee" }}>
       <div className="max-w-[720px] mx-auto px-8">
         <Nav />
 
