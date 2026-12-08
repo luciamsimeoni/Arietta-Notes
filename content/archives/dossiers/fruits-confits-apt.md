@@ -1,5 +1,6 @@
 ---
 titre: "L'industrie des fruits confits à Apt"
+imagePrincipale: "/archives/fruits-confits-apt/989.0013.115.jpg"
 documents:
   - "carte-postale-atelier-triage-apt"
   - "carte-postale-fabrication-apt"

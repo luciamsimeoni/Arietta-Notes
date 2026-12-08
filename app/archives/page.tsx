@@ -2,6 +2,7 @@ import Nav from "@/components/Nav";
 import ArchivesGrid from "@/components/ArchivesGrid";
 import NewsletterForm from "@/components/NewsletterForm";
 import { getAllArchives, getAllDossiers } from "@/lib/archives";
+import type { Archive } from "@/lib/archives";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

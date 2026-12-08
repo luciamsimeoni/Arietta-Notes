@@ -40,6 +40,7 @@ export interface DossierMeta {
   titre: string;
   description?: string;
   documents: string[];
+  imagePrincipale?: string;
   essaisAssocies?: string[];
   brouillon?: boolean;
 }

@@ -20,7 +20,7 @@ export interface Dossier extends DossierMeta {
 
 // ── Documents ────────────────────────────────────────────────────────────────
 
-export function getAllArchives(inclureBrouillons = false): ArchiveMeta[] {
+export function getAllArchives(inclureBrouillons = false): Archive[] {
   if (!fs.existsSync(DOCUMENTS_DIR)) return [];
   const files = fs.readdirSync(DOCUMENTS_DIR).filter((f) => f.endsWith(".md"));
 
@@ -28,7 +28,7 @@ export function getAllArchives(inclureBrouillons = false): ArchiveMeta[] {
     .map((filename) => {
       const id = filename.replace(/\.md$/, "");
       const raw = fs.readFileSync(path.join(DOCUMENTS_DIR, filename), "utf-8");
-      const { data } = matter(raw);
+      const { data, content } = matter(raw);
       return {
         id,
         titre: data.titre as string,
@@ -47,6 +47,7 @@ export function getAllArchives(inclureBrouillons = false): ArchiveMeta[] {
         essaisAssocies: data.essaisAssocies as string[] | undefined,
         dossiers: data.dossiers as string[] | undefined,
         brouillon: data.brouillon as boolean | undefined,
+        description: content.trim(),
       };
     })
     .filter((a) => inclureBrouillons || !a.brouillon)
@@ -112,6 +113,7 @@ export function getAllDossiers(inclureBrouillons = false): DossierMeta[] {
         titre: data.titre as string,
         description: data.description as string | undefined,
         documents: (data.documents as string[] | undefined) ?? [],
+        imagePrincipale: data.imagePrincipale as string | undefined,
         essaisAssocies: data.essaisAssocies as string[] | undefined,
         brouillon: data.brouillon as boolean | undefined,
       };
@@ -131,6 +133,7 @@ export function getDossierBySlug(slug: string): Dossier | null {
     titre: data.titre as string,
     description: data.description as string | undefined,
     documents: (data.documents as string[] | undefined) ?? [],
+    imagePrincipale: data.imagePrincipale as string | undefined,
     essaisAssocies: data.essaisAssocies as string[] | undefined,
     brouillon: data.brouillon as boolean | undefined,
     contenu: content.trim(),
