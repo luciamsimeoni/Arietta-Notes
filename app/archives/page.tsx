@@ -8,6 +8,17 @@ export const metadata: Metadata = {
   title: "Archives · Arietta Confetteria",
   description: "Bibliothèque documentaire consacrée à l'histoire de la confiserie, de ses machines et de son industrialisation.",
   robots: { index: false, follow: false },
+  openGraph: {
+    title: "Archives · Arietta Confetteria",
+    description: "Bibliothèque documentaire consacrée à l'histoire de la confiserie, de ses machines et de son industrialisation.",
+    images: [{ url: "/archives.png", width: 1200, height: 630 }],
+    locale: "fr_FR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/archives.png"],
+  },
 };
 
 export default function ArchivesPage() {
