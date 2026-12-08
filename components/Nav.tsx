@@ -17,7 +17,7 @@ export default function Nav() {
           Notes
         </span>
       </div>
-      <nav className="flex flex-col sm:flex-row items-end sm:items-baseline gap-2 sm:gap-6">
+      <nav className="flex flex-col sm:flex-row items-end sm:items-baseline gap-4 sm:gap-6">
         <Link
           href="/archives"
           className="text-[0.72rem] tracking-[0.12em] uppercase text-[#1c1a17] border-b border-[#1c1a17] pb-px hover:opacity-50 transition-opacity whitespace-nowrap"
