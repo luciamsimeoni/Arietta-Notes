@@ -248,7 +248,7 @@ export default function ArchivesGrid({ archives, dossiers }: Props) {
               {dossiers.map((dossier) => (
                 <li key={dossier.slug} style={{ borderTop: "1px solid #e8e0d8", paddingTop: "1.2rem", paddingBottom: "1.2rem" }}>
                   <Link href={`/archives/dossiers/${dossier.slug}`} style={{ textDecoration: "none", display: "block" }}>
-                    <div className="flex items-start gap-4">
+                    <div className="flex items-center gap-4">
                       {/* Vignette */}
                       {dossier.imagePrincipale && (
                         <div
